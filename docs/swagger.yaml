@@ -1,0 +1,525 @@
+basePath: /api/v1
+definitions:
+  github_com_william-franco_hotel-reservation_internal_dto.AddressResponse:
+    properties:
+      cep:
+        example: "01310100"
+        type: string
+      city:
+        type: string
+      neighborhood:
+        type: string
+      state:
+        example: SP
+        type: string
+      street:
+        type: string
+    type: object
+  github_com_william-franco_hotel-reservation_internal_dto.AuthResponse:
+    properties:
+      role:
+        example: client
+        type: string
+      token:
+        type: string
+      user:
+        $ref: '#/definitions/github_com_william-franco_hotel-reservation_internal_dto.UserProfile'
+    type: object
+  github_com_william-franco_hotel-reservation_internal_dto.ClientProfileResponse:
+    properties:
+      cep:
+        type: string
+      city:
+        type: string
+      complement:
+        type: string
+      created_at:
+        type: string
+      email:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      neighborhood:
+        type: string
+      number:
+        type: string
+      phone:
+        type: string
+      state:
+        type: string
+      street:
+        type: string
+    type: object
+  github_com_william-franco_hotel-reservation_internal_dto.ClientRegisterRequest:
+    properties:
+      cep:
+        example: "01310100"
+        type: string
+      complement:
+        example: Apto 12
+        type: string
+      email:
+        example: ana@example.com
+        type: string
+      name:
+        example: Ana Silva
+        type: string
+      number:
+        example: "100"
+        type: string
+      password:
+        example: secret123
+        type: string
+      phone:
+        example: "+5511999999999"
+        type: string
+    type: object
+  github_com_william-franco_hotel-reservation_internal_dto.CreateReservationRequest:
+    properties:
+      check_in:
+        example: "2026-12-10"
+        type: string
+      check_out:
+        example: "2026-12-13"
+        type: string
+      room_id:
+        example: 1
+        type: integer
+    type: object
+  github_com_william-franco_hotel-reservation_internal_dto.CreateRoomRequest:
+    properties:
+      bed_count:
+        example: 2
+        type: integer
+      description:
+        type: string
+      nightly_price_cents:
+        example: 15000
+        type: integer
+      room_number:
+        example: "101"
+        type: string
+    type: object
+  github_com_william-franco_hotel-reservation_internal_dto.ErrorResponse:
+    properties:
+      error:
+        example: invalid request
+        type: string
+    type: object
+  github_com_william-franco_hotel-reservation_internal_dto.HealthResponse:
+    properties:
+      status:
+        example: ok
+        type: string
+    type: object
+  github_com_william-franco_hotel-reservation_internal_dto.LoginRequest:
+    properties:
+      email:
+        example: ana@example.com
+        type: string
+      password:
+        example: secret123
+        type: string
+    type: object
+  github_com_william-franco_hotel-reservation_internal_dto.ReservationListResponse:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/github_com_william-franco_hotel-reservation_internal_dto.ReservationResponse'
+        type: array
+      limit:
+        type: integer
+      offset:
+        type: integer
+    type: object
+  github_com_william-franco_hotel-reservation_internal_dto.ReservationResponse:
+    properties:
+      check_in:
+        type: string
+      check_out:
+        type: string
+      client_id:
+        type: integer
+      created_at:
+        type: string
+      id:
+        type: integer
+      nights:
+        type: integer
+      room_id:
+        type: integer
+      total_price_cents:
+        type: integer
+      updated_at:
+        type: string
+    type: object
+  github_com_william-franco_hotel-reservation_internal_dto.RoomListResponse:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/github_com_william-franco_hotel-reservation_internal_dto.RoomResponse'
+        type: array
+      limit:
+        type: integer
+      offset:
+        type: integer
+    type: object
+  github_com_william-franco_hotel-reservation_internal_dto.RoomResponse:
+    properties:
+      bed_count:
+        type: integer
+      created_at:
+        type: string
+      created_by_admin_id:
+        type: integer
+      description:
+        type: string
+      id:
+        type: integer
+      nightly_price_cents:
+        type: integer
+      room_number:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  github_com_william-franco_hotel-reservation_internal_dto.UpdateRoomRequest:
+    properties:
+      bed_count:
+        type: integer
+      description:
+        type: string
+      nightly_price_cents:
+        type: integer
+      room_number:
+        type: string
+    type: object
+  github_com_william-franco_hotel-reservation_internal_dto.UserProfile:
+    properties:
+      created_at:
+        example: "2026-01-01T00:00:00Z"
+        type: string
+      email:
+        example: ana@example.com
+        type: string
+      id:
+        example: 1
+        type: integer
+      name:
+        example: Ana Silva
+        type: string
+    type: object
+info:
+  contact: {}
+  description: Hotel rooms and date-range reservations with admin/client JWT, ViaCEP,
+    SQLite.
+  title: Hotel Reservation Go API
+  version: "1.0"
+paths:
+  /address/cep/{cep}:
+    get:
+      parameters:
+      - description: CEP
+        in: path
+        name: cep
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_william-franco_hotel-reservation_internal_dto.AddressResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_william-franco_hotel-reservation_internal_dto.ErrorResponse'
+      summary: Lookup address by CEP
+      tags:
+      - address
+  /auth/admin/login:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Credentials
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_william-franco_hotel-reservation_internal_dto.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_william-franco_hotel-reservation_internal_dto.AuthResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/github_com_william-franco_hotel-reservation_internal_dto.ErrorResponse'
+      summary: Admin login
+      tags:
+      - auth
+  /auth/client/login:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Credentials
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_william-franco_hotel-reservation_internal_dto.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_william-franco_hotel-reservation_internal_dto.AuthResponse'
+      summary: Client login
+      tags:
+      - auth
+  /auth/client/register:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Registration
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_william-franco_hotel-reservation_internal_dto.ClientRegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/github_com_william-franco_hotel-reservation_internal_dto.AuthResponse'
+      summary: Client register
+      tags:
+      - auth
+  /clients/me:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_william-franco_hotel-reservation_internal_dto.ClientProfileResponse'
+      security:
+      - BearerAuth: []
+      summary: Client profile
+      tags:
+      - clients
+  /clients/me/reservations:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_william-franco_hotel-reservation_internal_dto.ReservationListResponse'
+      security:
+      - BearerAuth: []
+      summary: Reservation history
+      tags:
+      - clients
+  /health:
+    get:
+      description: Returns API health status
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_william-franco_hotel-reservation_internal_dto.HealthResponse'
+      summary: Liveness check
+      tags:
+      - health
+  /reservations:
+    post:
+      consumes:
+      - application/json
+      description: Requires client JWT; check_out is exclusive
+      parameters:
+      - description: Reservation
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_william-franco_hotel-reservation_internal_dto.CreateReservationRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/github_com_william-franco_hotel-reservation_internal_dto.ReservationResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/github_com_william-franco_hotel-reservation_internal_dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Book a room
+      tags:
+      - reservations
+  /reservations/{id}:
+    get:
+      parameters:
+      - description: Reservation ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_william-franco_hotel-reservation_internal_dto.ReservationResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_william-franco_hotel-reservation_internal_dto.ErrorResponse'
+      summary: Get reservation by ID
+      tags:
+      - reservations
+  /rooms:
+    get:
+      description: Public room catalog
+      parameters:
+      - default: 20
+        description: Limit
+        in: query
+        name: limit
+        type: integer
+      - default: 0
+        description: Offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_william-franco_hotel-reservation_internal_dto.RoomListResponse'
+      summary: List rooms
+      tags:
+      - rooms
+    post:
+      consumes:
+      - application/json
+      description: Requires admin JWT
+      parameters:
+      - description: Room
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_william-franco_hotel-reservation_internal_dto.CreateRoomRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/github_com_william-franco_hotel-reservation_internal_dto.RoomResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/github_com_william-franco_hotel-reservation_internal_dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Create room
+      tags:
+      - rooms
+  /rooms/{id}:
+    delete:
+      parameters:
+      - description: Room ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/github_com_william-franco_hotel-reservation_internal_dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete room
+      tags:
+      - rooms
+    get:
+      parameters:
+      - description: Room ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_william-franco_hotel-reservation_internal_dto.RoomResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_william-franco_hotel-reservation_internal_dto.ErrorResponse'
+      summary: Get room by ID
+      tags:
+      - rooms
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Room ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Room
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_william-franco_hotel-reservation_internal_dto.UpdateRoomRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_william-franco_hotel-reservation_internal_dto.RoomResponse'
+      security:
+      - BearerAuth: []
+      summary: Update room
+      tags:
+      - rooms
+securityDefinitions:
+  BearerAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

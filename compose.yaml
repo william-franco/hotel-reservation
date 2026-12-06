@@ -1,0 +1,18 @@
+services:
+  api:
+    build: .
+    image: hotel-reservation:local
+    ports:
+      - "8093:8080"
+    environment:
+      APP_ENV: development
+      LOG_FORMAT: json
+      JWT_SECRET: dev-jwt-secret-change-me
+      ADMIN_EMAIL: admin@example.com
+      ADMIN_PASSWORD: admin123456
+      DB_PATH: /data/hotel-reservation.db
+    volumes:
+      - hotel_reservation_sqlite:/data
+
+volumes:
+  hotel_reservation_sqlite:

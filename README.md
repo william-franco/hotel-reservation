@@ -1,6 +1,62 @@
-# Hotel Reservation
+# Hotel Reservation Go API
 
-Lorem ipsum.
+REST API with **admin** individual room catalog, **client** date-range reservations (`check_in`, `check_out`, nightly pricing), ViaCEP, and reservation history. Port **8093**.
+
+See [CHANGELOG.md](CHANGELOG.md) for release history.
+
+## Run Project
+
+```bash
+APP_ENV=development JWT_SECRET=dev ADMIN_EMAIL=admin@example.com ADMIN_PASSWORD=admin123456 go run ./cmd/api
+```
+
+Default port is `8080`. SQLite defaults to `./data/hotel-reservation.db` (`DB_PATH`).
+
+## API (`/api/v1`)
+
+| Method | Path | Auth | Description |
+|--------|------|------|-------------|
+| GET | `/health` | — | Liveness |
+| POST | `/auth/admin/login` | public | Admin JWT |
+| POST | `/auth/client/register`, `/auth/client/login` | public | Client (CEP via ViaCEP on register) |
+| GET | `/address/cep/{cep}` | public | ViaCEP |
+| GET | `/rooms`, `/rooms/{id}` | public | Room catalog |
+| POST/PUT/DELETE | `/rooms` | admin | Create/update/delete room |
+| GET | `/reservations/{id}` | public | Reservation detail |
+| POST | `/reservations` | client | Book room (`room_id`, `check_in`, `check_out`) |
+| GET | `/clients/me` | client | Profile |
+| GET | `/clients/me/reservations` | client | Reservation history |
+
+Reservations use half-open dates: `check_out` is exclusive; total price is `nights * nightly_price_cents` at booking time.
+
+## Environment
+
+| Variable | Notes |
+|----------|--------|
+| `PORT` | HTTP port (default `8080`) |
+| `APP_ENV` | `development` → Swagger + permissive CORS |
+| `DB_PATH` | SQLite path |
+| `JWT_SECRET` | Required in production |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Seed admin on startup |
+| `CORS_ALLOWED_ORIGINS` | Production CORS |
+| `LOG_FORMAT` | `json` or `text` |
+
+## Tests and Swagger
+
+```bash
+make test
+go install github.com/swaggo/swag/cmd/swag@latest
+make swagger
+```
+
+Swagger UI (development): http://localhost:8093/swagger/index.html
+
+## Docker / Kiri
+
+```bash
+docker compose up -d   # host port 8093
+make smoke
+```
 
 ## Commits
 

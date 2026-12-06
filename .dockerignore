@@ -1,0 +1,9 @@
+.git
+.gitignore
+*.md
+Makefile
+coverage.*
+*.out
+*.test
+bin/
+api
