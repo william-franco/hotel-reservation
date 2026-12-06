@@ -9,7 +9,15 @@ const docTemplate = `{
     "info": {
         "description": "{{escape .Description}}",
         "title": "{{.Title}}",
-        "contact": {},
+        "termsOfService": "http://swagger.io/terms/",
+        "contact": {
+            "name": "API Support",
+            "url": "https://github.com/william-franco/hotel-reservation"
+        },
+        "license": {
+            "name": "MIT",
+            "url": "https://opensource.org/licenses/MIT"
+        },
         "version": "{{.Version}}"
     },
     "host": "{{.Host}}",
@@ -37,13 +45,13 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_dto.AddressResponse"
+                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_features_address_dto.AddressResponse"
                         }
                     },
                     "404": {
                         "description": "Not Found",
                         "schema": {
-                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_dto.ErrorResponse"
+                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_common_httputil.ErrorResponse"
                         }
                     }
                 }
@@ -68,7 +76,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_dto.LoginRequest"
+                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_features_auth_dto.LoginRequest"
                         }
                     }
                 ],
@@ -76,13 +84,13 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_dto.AuthResponse"
+                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_features_auth_dto.AuthResponse"
                         }
                     },
                     "401": {
                         "description": "Unauthorized",
                         "schema": {
-                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_dto.ErrorResponse"
+                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_common_httputil.ErrorResponse"
                         }
                     }
                 }
@@ -107,7 +115,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_dto.LoginRequest"
+                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_features_auth_dto.LoginRequest"
                         }
                     }
                 ],
@@ -115,7 +123,7 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_dto.AuthResponse"
+                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_features_auth_dto.AuthResponse"
                         }
                     }
                 }
@@ -140,7 +148,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_dto.ClientRegisterRequest"
+                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_features_auth_dto.ClientRegisterRequest"
                         }
                     }
                 ],
@@ -148,7 +156,7 @@ const docTemplate = `{
                     "201": {
                         "description": "Created",
                         "schema": {
-                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_dto.AuthResponse"
+                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_features_auth_dto.AuthResponse"
                         }
                     }
                 }
@@ -172,7 +180,7 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_dto.ClientProfileResponse"
+                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_features_clients_dto.ClientProfileResponse"
                         }
                     }
                 }
@@ -196,7 +204,7 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_dto.ReservationListResponse"
+                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_features_reservations_dto.ReservationListResponse"
                         }
                     }
                 }
@@ -216,7 +224,7 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_dto.HealthResponse"
+                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_features_health_dto.HealthResponse"
                         }
                     }
                 }
@@ -247,7 +255,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_dto.CreateReservationRequest"
+                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_features_reservations_dto.CreateReservationRequest"
                         }
                     }
                 ],
@@ -255,13 +263,13 @@ const docTemplate = `{
                     "201": {
                         "description": "Created",
                         "schema": {
-                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_dto.ReservationResponse"
+                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_features_reservations_dto.ReservationResponse"
                         }
                     },
                     "409": {
                         "description": "Conflict",
                         "schema": {
-                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_dto.ErrorResponse"
+                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_common_httputil.ErrorResponse"
                         }
                     }
                 }
@@ -289,13 +297,13 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_dto.ReservationResponse"
+                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_features_reservations_dto.ReservationResponse"
                         }
                     },
                     "404": {
                         "description": "Not Found",
                         "schema": {
-                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_dto.ErrorResponse"
+                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_common_httputil.ErrorResponse"
                         }
                     }
                 }
@@ -331,7 +339,7 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_dto.RoomListResponse"
+                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_features_rooms_dto.RoomListResponse"
                         }
                     }
                 }
@@ -360,7 +368,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_dto.CreateRoomRequest"
+                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_features_rooms_dto.CreateRoomRequest"
                         }
                     }
                 ],
@@ -368,13 +376,13 @@ const docTemplate = `{
                     "201": {
                         "description": "Created",
                         "schema": {
-                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_dto.RoomResponse"
+                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_features_rooms_dto.RoomResponse"
                         }
                     },
                     "409": {
                         "description": "Conflict",
                         "schema": {
-                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_dto.ErrorResponse"
+                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_common_httputil.ErrorResponse"
                         }
                     }
                 }
@@ -402,13 +410,13 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_dto.RoomResponse"
+                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_features_rooms_dto.RoomResponse"
                         }
                     },
                     "404": {
                         "description": "Not Found",
                         "schema": {
-                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_dto.ErrorResponse"
+                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_common_httputil.ErrorResponse"
                         }
                     }
                 }
@@ -443,7 +451,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_dto.UpdateRoomRequest"
+                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_features_rooms_dto.UpdateRoomRequest"
                         }
                     }
                 ],
@@ -451,7 +459,7 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_dto.RoomResponse"
+                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_features_rooms_dto.RoomResponse"
                         }
                     }
                 }
@@ -482,7 +490,7 @@ const docTemplate = `{
                     "409": {
                         "description": "Conflict",
                         "schema": {
-                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_dto.ErrorResponse"
+                            "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_common_httputil.ErrorResponse"
                         }
                     }
                 }
@@ -490,7 +498,16 @@ const docTemplate = `{
         }
     },
     "definitions": {
-        "github_com_william-franco_hotel-reservation_internal_dto.AddressResponse": {
+        "github_com_william-franco_hotel-reservation_internal_common_httputil.ErrorResponse": {
+            "type": "object",
+            "properties": {
+                "error": {
+                    "type": "string",
+                    "example": "invalid request"
+                }
+            }
+        },
+        "github_com_william-franco_hotel-reservation_internal_features_address_dto.AddressResponse": {
             "type": "object",
             "properties": {
                 "cep": {
@@ -512,7 +529,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_william-franco_hotel-reservation_internal_dto.AuthResponse": {
+        "github_com_william-franco_hotel-reservation_internal_features_auth_dto.AuthResponse": {
             "type": "object",
             "properties": {
                 "role": {
@@ -523,52 +540,11 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "user": {
-                    "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_dto.UserProfile"
+                    "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_features_auth_dto.UserProfile"
                 }
             }
         },
-        "github_com_william-franco_hotel-reservation_internal_dto.ClientProfileResponse": {
-            "type": "object",
-            "properties": {
-                "cep": {
-                    "type": "string"
-                },
-                "city": {
-                    "type": "string"
-                },
-                "complement": {
-                    "type": "string"
-                },
-                "created_at": {
-                    "type": "string"
-                },
-                "email": {
-                    "type": "string"
-                },
-                "id": {
-                    "type": "integer"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "neighborhood": {
-                    "type": "string"
-                },
-                "number": {
-                    "type": "string"
-                },
-                "phone": {
-                    "type": "string"
-                },
-                "state": {
-                    "type": "string"
-                },
-                "street": {
-                    "type": "string"
-                }
-            }
-        },
-        "github_com_william-franco_hotel-reservation_internal_dto.ClientRegisterRequest": {
+        "github_com_william-franco_hotel-reservation_internal_features_auth_dto.ClientRegisterRequest": {
             "type": "object",
             "properties": {
                 "cep": {
@@ -601,7 +577,91 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_william-franco_hotel-reservation_internal_dto.CreateReservationRequest": {
+        "github_com_william-franco_hotel-reservation_internal_features_auth_dto.LoginRequest": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string",
+                    "example": "ana@example.com"
+                },
+                "password": {
+                    "type": "string",
+                    "example": "secret123"
+                }
+            }
+        },
+        "github_com_william-franco_hotel-reservation_internal_features_auth_dto.UserProfile": {
+            "type": "object",
+            "properties": {
+                "created_at": {
+                    "type": "string",
+                    "example": "2026-01-01T00:00:00Z"
+                },
+                "email": {
+                    "type": "string",
+                    "example": "ana@example.com"
+                },
+                "id": {
+                    "type": "integer",
+                    "example": 1
+                },
+                "name": {
+                    "type": "string",
+                    "example": "Ana Silva"
+                }
+            }
+        },
+        "github_com_william-franco_hotel-reservation_internal_features_clients_dto.ClientProfileResponse": {
+            "type": "object",
+            "properties": {
+                "cep": {
+                    "type": "string"
+                },
+                "city": {
+                    "type": "string"
+                },
+                "complement": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "neighborhood": {
+                    "type": "string"
+                },
+                "number": {
+                    "type": "string"
+                },
+                "phone": {
+                    "type": "string"
+                },
+                "state": {
+                    "type": "string"
+                },
+                "street": {
+                    "type": "string"
+                }
+            }
+        },
+        "github_com_william-franco_hotel-reservation_internal_features_health_dto.HealthResponse": {
+            "type": "object",
+            "properties": {
+                "status": {
+                    "type": "string",
+                    "example": "ok"
+                }
+            }
+        },
+        "github_com_william-franco_hotel-reservation_internal_features_reservations_dto.CreateReservationRequest": {
             "type": "object",
             "properties": {
                 "check_in": {
@@ -618,64 +678,13 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_william-franco_hotel-reservation_internal_dto.CreateRoomRequest": {
-            "type": "object",
-            "properties": {
-                "bed_count": {
-                    "type": "integer",
-                    "example": 2
-                },
-                "description": {
-                    "type": "string"
-                },
-                "nightly_price_cents": {
-                    "type": "integer",
-                    "example": 15000
-                },
-                "room_number": {
-                    "type": "string",
-                    "example": "101"
-                }
-            }
-        },
-        "github_com_william-franco_hotel-reservation_internal_dto.ErrorResponse": {
-            "type": "object",
-            "properties": {
-                "error": {
-                    "type": "string",
-                    "example": "invalid request"
-                }
-            }
-        },
-        "github_com_william-franco_hotel-reservation_internal_dto.HealthResponse": {
-            "type": "object",
-            "properties": {
-                "status": {
-                    "type": "string",
-                    "example": "ok"
-                }
-            }
-        },
-        "github_com_william-franco_hotel-reservation_internal_dto.LoginRequest": {
-            "type": "object",
-            "properties": {
-                "email": {
-                    "type": "string",
-                    "example": "ana@example.com"
-                },
-                "password": {
-                    "type": "string",
-                    "example": "secret123"
-                }
-            }
-        },
-        "github_com_william-franco_hotel-reservation_internal_dto.ReservationListResponse": {
+        "github_com_william-franco_hotel-reservation_internal_features_reservations_dto.ReservationListResponse": {
             "type": "object",
             "properties": {
                 "items": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_dto.ReservationResponse"
+                        "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_features_reservations_dto.ReservationResponse"
                     }
                 },
                 "limit": {
@@ -686,7 +695,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_william-franco_hotel-reservation_internal_dto.ReservationResponse": {
+        "github_com_william-franco_hotel-reservation_internal_features_reservations_dto.ReservationResponse": {
             "type": "object",
             "properties": {
                 "check_in": {
@@ -718,13 +727,33 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_william-franco_hotel-reservation_internal_dto.RoomListResponse": {
+        "github_com_william-franco_hotel-reservation_internal_features_rooms_dto.CreateRoomRequest": {
+            "type": "object",
+            "properties": {
+                "bed_count": {
+                    "type": "integer",
+                    "example": 2
+                },
+                "description": {
+                    "type": "string"
+                },
+                "nightly_price_cents": {
+                    "type": "integer",
+                    "example": 15000
+                },
+                "room_number": {
+                    "type": "string",
+                    "example": "101"
+                }
+            }
+        },
+        "github_com_william-franco_hotel-reservation_internal_features_rooms_dto.RoomListResponse": {
             "type": "object",
             "properties": {
                 "items": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_dto.RoomResponse"
+                        "$ref": "#/definitions/github_com_william-franco_hotel-reservation_internal_features_rooms_dto.RoomResponse"
                     }
                 },
                 "limit": {
@@ -735,7 +764,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_william-franco_hotel-reservation_internal_dto.RoomResponse": {
+        "github_com_william-franco_hotel-reservation_internal_features_rooms_dto.RoomResponse": {
             "type": "object",
             "properties": {
                 "bed_count": {
@@ -764,7 +793,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_william-franco_hotel-reservation_internal_dto.UpdateRoomRequest": {
+        "github_com_william-franco_hotel-reservation_internal_features_rooms_dto.UpdateRoomRequest": {
             "type": "object",
             "properties": {
                 "bed_count": {
@@ -780,31 +809,11 @@ const docTemplate = `{
                     "type": "string"
                 }
             }
-        },
-        "github_com_william-franco_hotel-reservation_internal_dto.UserProfile": {
-            "type": "object",
-            "properties": {
-                "created_at": {
-                    "type": "string",
-                    "example": "2026-01-01T00:00:00Z"
-                },
-                "email": {
-                    "type": "string",
-                    "example": "ana@example.com"
-                },
-                "id": {
-                    "type": "integer",
-                    "example": 1
-                },
-                "name": {
-                    "type": "string",
-                    "example": "Ana Silva"
-                }
-            }
         }
     },
     "securityDefinitions": {
         "BearerAuth": {
+            "description": "Type \"Bearer\" followed by a space and JWT token.",
             "type": "apiKey",
             "name": "Authorization",
             "in": "header"
@@ -815,7 +824,7 @@ const docTemplate = `{
 // SwaggerInfo holds exported Swagger Info so clients can modify it
 var SwaggerInfo = &swag.Spec{
 	Version:          "1.0",
-	Host:             "",
+	Host:             "localhost:8093",
 	BasePath:         "/api/v1",
 	Schemes:          []string{},
 	Title:            "Hotel Reservation Go API",

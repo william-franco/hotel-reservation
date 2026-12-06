@@ -41,21 +41,121 @@ Reservations use half-open dates: `check_out` is exclusive; total price is `nigh
 | `CORS_ALLOWED_ORIGINS` | Production CORS |
 | `LOG_FORMAT` | `json` or `text` |
 
-## Tests and Swagger
+## Unit tests
 
 ```bash
+go test ./... -race -count=1
+# or
 make test
+```
+
+## Swagger
+
+Swagger **HTTP routes** (`/swagger/*`) are registered only when `APP_ENV=development`. Generated files under `docs/` are versioned for CI.
+
+```bash
 go install github.com/swaggo/swag/cmd/swag@latest
 make swagger
 ```
 
-Swagger UI (development): http://localhost:8093/swagger/index.html
+| Resource | URL when `APP_ENV=development` (compose :8093) |
+|----------|-----------------------------------------------|
+| Swagger UI | http://localhost:8093/swagger/index.html |
+| OpenAPI JSON | http://localhost:8093/swagger/doc.json |
 
 ## Docker / Kiri
 
 ```bash
 docker compose up -d   # host port 8093
 make smoke
+```
+
+## Structure
+
+```mermaid
+flowchart TB
+  subgraph common["internal/common"]
+    Router[router.New]
+    DB[database.Open]
+    MW[middleware]
+    Router --> MW
+    Router --> DB
+  end
+  Router --> HealthH[health.handler]
+  Router --> AuthH[auth.handler]
+  Router --> AddressH[address.handler]
+  Router --> RoomsH[rooms.handler]
+  Router --> ReservationsH[reservations.handler]
+  Router --> ClientsH[clients.handler]
+  AuthH --> AuthSvc[auth.service]
+  AuthSvc --> AuthRepo[auth.repository]
+  RoomsH --> RoomsSvc[rooms.service]
+  RoomsSvc --> RoomsRepo[rooms.repository]
+  ReservationsH --> ReservationsSvc[reservations.service]
+  ReservationsSvc --> ReservationsRepo[reservations.repository]
+  ReservationsSvc --> RoomsRepo
+  ClientsH --> ClientsSvc[clients.service]
+  ClientsSvc --> AuthRepo
+  AuthRepo --> SQLite[(SQLite)]
+  RoomsRepo --> SQLite
+  ReservationsRepo --> SQLite
+```
+
+## Stack
+
+| Technology | Version |
+|------------|---------|
+| Go | 1.23 |
+| Chi | v5.2.1 |
+| go-chi/cors | v1.2.1 |
+| golang-jwt/jwt | v5.2.2 |
+| modernc.org/sqlite | v1.34.5 |
+| Swag | v1.16.4 |
+| http-swagger v2 | v2.0.2 |
+| Compose host port | 8093 |
+
+## Architecture
+
+Feature-first MVC: HTTP handlers are thin controllers; services hold use cases; repositories execute SQL against SQLite via `internal/common/database`. DTOs and domain models live per feature under `internal/features/*/`. Shared config, middleware, ViaCEP client, HTTP helpers, and router wiring sit in `internal/common/`. Reservation date logic (`ParseDate`, `NightsBetween`) lives in `internal/features/reservations/service`.
+
+```
+internal/
+├── common/
+│   ├── config/
+│   ├── database/
+│   ├── httputil/
+│   ├── integration/viacep/
+│   ├── middleware/
+│   └── router/
+└── features/
+    ├── address/
+    │   ├── dto/
+    │   └── handler/
+    ├── auth/
+    │   ├── dto/
+    │   ├── handler/
+    │   ├── model/
+    │   ├── repository/
+    │   └── service/
+    ├── clients/
+    │   ├── dto/
+    │   ├── handler/
+    │   └── service/
+    ├── health/
+    │   ├── dto/
+    │   └── handler/
+    ├── reservations/
+    │   ├── dto/
+    │   ├── handler/
+    │   ├── model/
+    │   ├── repository/
+    │   └── service/
+    └── rooms/
+        ├── dto/
+        ├── handler/
+        ├── model/
+        ├── repository/
+        └── service/
 ```
 
 ## Commits
