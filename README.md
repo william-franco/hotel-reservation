@@ -1,62 +1,32 @@
 # Hotel Reservation
 
-Este projeto implementa um sistema de reserva de quartos utilizando NestJS com a arquitetura MVC (Model-View-Controller). O objetivo é simular um sistema RPC, onde o Postman é usado como cliente para consumir a API REST.
+Lorem ipsum.
 
-
-## Estrutura do projeto
-
-```
-src/
-    └── features/
-        └── rooms/
-            ├── controllers/
-            ├── models/
-            ├── repositories/
-            └── services/
-```
-
-
-## ScreenShots
-
-| ![App Screenshot](assets/screenshots/arquitetura.png) |
-
-
-## Instalação
+## Commits
 
 ```
-  npm install
-  npm run start
+git add . && git commit -m ":rocket: Initial commit." && git push
+git add . && git commit -m ":building_construction: Added initial project architecture." && git push
+git add . && git commit -m ":building_construction: Update project architecture." && git push
+git add . && git commit -m ":memo: Updated project documentation." && git push
+git add . && git commit -m ":memo: Updated code documentation." && git push
+git add . && git commit -m ":white_check_mark: Added feature xyz." && git push
+git add . && git commit -m ":wrench: Fixed xyz usage." && git push
+git add . && git commit -m ":heavy_minus_sign: Removed xyz." && git push
+git add . && git commit -m ":memo: Adjusted project imports." && git push
+git add . && git commit -m ":arrow_up: Updated dependencies." && git push
+git add . && git commit -m ":arrow_down: Removed dependencies." && git push
+git add . && git commit -m ":wastebasket: Removed unused code." && git push
+git add . && git commit -m ":test_tube: Added test functionality xyz." && git push
+git add . && git commit -m ":construction_worker: Building in progress." && git push
+git add . && git commit -m ":construction_worker: Added CI build system." && git push
 ```
-
-
-## Como testar a aplicação
-
-Utilize o postman ou outro software de sua escolha.
-
-Listar Quartos (GET):
-
-```
-http://localhost:3000/api/rooms
-```
-
-Reservar um Quarto (POST):
-
-```
-http://localhost:3000/api/rooms/book?type=0&guest=João
-```
-
-Listar Hóspedes (GET):
-
-```
-http://localhost:3000/api/rooms/guests
-```
-
 
 ## License
 
 MIT License
 
-Copyright (c) 2025 William Franco
+Copyright (c) 2026 William Franco
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
